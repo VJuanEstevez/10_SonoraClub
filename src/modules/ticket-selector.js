@@ -1,3 +1,5 @@
+import { createTicketState } from "./ticket-state.js";
+
 export function initTicketSelector() {
   const form = document.querySelector("[data-ticket-form]");
   if (!form) return;
@@ -15,49 +17,34 @@ export function initTicketSelector() {
 
   if (!zoneInputs.length || !quantity || !summaryZone || !totalOutput) return;
 
-  const min = Number(quantity.min) || 1;
-  const max = Number(quantity.max) || 6;
-  const currency = new Intl.NumberFormat("es-ES", {
-    style: "currency",
-    currency: "EUR",
-  });
-
-  const selectedZone = () =>
-    zoneInputs.find((input) => input.checked) ?? zoneInputs[0];
-
+  const state = createTicketState(zoneInputs, quantity);
   const hideStatus = () => {
     if (status) status.hidden = true;
   };
 
   const paint = (value) => {
-    const zone = selectedZone();
+    const zone = state.getZone();
     const price = Number(zone.dataset.zonePrice) || 0;
-    const name = zone.dataset.zoneName || "";
 
-    summaryZone.textContent = name;
+    summaryZone.textContent = zone.dataset.zoneName || "";
     if (summaryQuantity) summaryQuantity.textContent = String(value);
-    totalOutput.textContent = currency.format(price * value);
+    totalOutput.textContent = state.format(price * value);
 
-    if (decrease) decrease.disabled = value <= min;
-    if (increase) increase.disabled = value >= max;
+    if (decrease) decrease.disabled = value <= state.min;
+    if (increase) increase.disabled = value >= state.max;
 
     for (const group of mapZones) {
-      group.classList.toggle("is-active", group.dataset.zone === zone.value);
+      const active = group.dataset.zone === zone.value;
+      group.classList.toggle("is-active", active);
+      group.setAttribute("aria-pressed", String(active));
     }
   };
 
-  const clamp = () => {
-    const parsed = Number.parseInt(quantity.value, 10);
-    const value = Math.min(max, Math.max(min, Number.isNaN(parsed) ? min : parsed));
-    quantity.value = String(value);
-    return value;
-  };
-
-  const update = () => paint(clamp());
+  const update = () => paint(state.setQuantity(quantity.value));
 
   quantity.addEventListener("input", () => {
     const value = Number(quantity.value);
-    if (Number.isFinite(value) && value >= min && value <= max) {
+    if (Number.isFinite(value) && value >= state.min && value <= state.max) {
       paint(Math.trunc(value));
       hideStatus();
     }
@@ -66,13 +53,13 @@ export function initTicketSelector() {
   quantity.addEventListener("blur", update);
 
   decrease?.addEventListener("click", () => {
-    quantity.value = String(Math.max(min, Number(quantity.value) - 1));
+    state.setQuantity(Number(quantity.value) - 1);
     update();
     hideStatus();
   });
 
   increase?.addEventListener("click", () => {
-    quantity.value = String(Math.min(max, Number(quantity.value) + 1));
+    state.setQuantity(Number(quantity.value) + 1);
     update();
     hideStatus();
   });
@@ -81,6 +68,21 @@ export function initTicketSelector() {
     input.addEventListener("change", () => {
       update();
       hideStatus();
+    });
+  }
+
+  for (const group of mapZones) {
+    const selectZone = () => {
+      if (!state.setZone(group.dataset.zone)) return;
+      update();
+      hideStatus();
+    };
+
+    group.addEventListener("click", selectZone);
+    group.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      selectZone();
     });
   }
 
@@ -93,15 +95,15 @@ export function initTicketSelector() {
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const value = clamp();
-    const zone = selectedZone();
+    const value = state.setQuantity(quantity.value);
+    const zone = state.getZone();
     const total = (Number(zone.dataset.zonePrice) || 0) * value;
     const reference = `SC-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
     const tickets = value === 1 ? "entrada" : "entradas";
 
     update();
     if (!status) return;
-    status.textContent = `Reserva simulada ${reference}: ${value} ${tickets} en ${zone.dataset.zoneName} · ${currency.format(total)}. Te llevaría al pago seguro.`;
+    status.textContent = `Reserva simulada ${reference}: ${value} ${tickets} en ${zone.dataset.zoneName} · ${state.format(total)}. Te llevaría al pago seguro.`;
     status.hidden = false;
   });
 

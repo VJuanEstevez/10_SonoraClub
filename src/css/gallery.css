@@ -1,0 +1,107 @@
+@layer components {
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: clamp(8rem, 26vw, 12rem);
+    gap: clamp(0.5rem, 1vw, 0.9rem);
+  }
+
+  .gallery__item {
+    grid-column: span 1;
+    grid-row: span 2;
+
+    &:first-child,
+    &:last-child {
+      grid-column: span 2;
+    }
+  }
+
+  .gallery__button {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: clip;
+    background-color: var(--ink-soft);
+
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(0.45) contrast(1.05);
+      transition:
+        transform 900ms var(--ease-out),
+        filter var(--dur) var(--ease-out);
+    }
+
+    &:hover img,
+    &:focus-visible img {
+      transform: scale(1.035);
+      filter: grayscale(0) contrast(1);
+    }
+  }
+
+  .gallery__caption {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 2rem 0.9rem 0.8rem;
+    background: linear-gradient(to top, rgb(5 5 6 / 85%), transparent);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ivory);
+    opacity: 0;
+    transform: translateY(0.5rem);
+    transition:
+      opacity var(--dur) var(--ease-out),
+      transform var(--dur) var(--ease-out);
+  }
+
+  .gallery__button:hover .gallery__caption,
+  .gallery__button:focus-visible .gallery__caption {
+    opacity: 1;
+    transform: none;
+  }
+
+  .gallery__expand {
+    font-size: 1rem;
+    color: var(--acid);
+  }
+
+  @media (hover: none) {
+    .gallery__caption {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .gallery {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-auto-rows: clamp(7rem, 9vw, 11rem);
+    }
+
+    .gallery__item {
+      grid-column: span 4;
+      grid-row: span 2;
+    }
+
+    .gallery__item:first-child {
+      grid-column: span 7;
+    }
+
+    .gallery__item:nth-child(2) {
+      grid-column: span 5;
+    }
+
+    .gallery__item:last-child {
+      grid-column: span 12;
+    }
+  }
+}

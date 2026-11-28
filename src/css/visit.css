@@ -1,0 +1,107 @@
+@layer sections {
+  .visit {
+    padding-block: var(--section-space);
+    background-color: var(--ink-raised);
+    border-block: 1px solid var(--line);
+  }
+
+  .visit__grid {
+    display: grid;
+    gap: var(--space-m);
+    margin-top: clamp(2rem, 5vw, 4rem);
+  }
+
+  .visit__card {
+    display: grid;
+    align-content: start;
+    gap: var(--space-s);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    background-color: var(--ink);
+  }
+
+  .visit__card h3 {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--acid);
+  }
+
+  .visit__card address,
+  .visit__card p {
+    font-style: normal;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--sand);
+  }
+
+  .visit__card dl {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .visit__card dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .visit__card dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sand);
+  }
+
+  .visit__card dd {
+    margin: 0;
+    color: var(--ivory);
+  }
+
+  .visit__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    width: fit-content;
+    padding-block: 0.35rem;
+    border-bottom: 1px solid transparent;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--acid);
+    transition: border-color var(--dur) var(--ease-out);
+
+    &:hover,
+    &:focus-visible {
+      border-color: currentColor;
+    }
+  }
+
+  .visit__note {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-top: var(--space-m);
+    padding-top: var(--space-s);
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--sand);
+  }
+
+  @media (min-width: 48rem) {
+    .visit__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}

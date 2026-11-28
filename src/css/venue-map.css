@@ -1,0 +1,149 @@
+@layer components {
+  .venue {
+    padding: clamp(1rem, 2.6vw, 2rem);
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(120% 85% at 50% 0%, rgb(243 239 230 / 5%), transparent 62%),
+      var(--ink);
+  }
+
+  .venue__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: var(--space-m);
+  }
+
+  .venue__title {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ivory);
+  }
+
+  .venue__meta {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sand);
+  }
+
+  .venue__map {
+    width: 100%;
+    height: auto;
+  }
+
+  .venue-map__stage {
+    fill: rgb(216 255 75 / 7%);
+    stroke: var(--acid);
+    stroke-width: 1;
+  }
+
+  .venue-map__stage-label {
+    fill: var(--acid);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .venue-map__beam {
+    stroke: rgb(216 255 75 / 25%);
+    stroke-width: 1;
+  }
+
+  .venue-map__row {
+    stroke: rgb(243 239 230 / 10%);
+    stroke-width: 1;
+    transition: stroke var(--dur) var(--ease-out);
+  }
+
+  .venue-map__zone {
+    fill: rgb(243 239 230 / 6%);
+    stroke: rgb(243 239 230 / 22%);
+    stroke-width: 1.25;
+    transition:
+      fill var(--dur) var(--ease-out),
+      stroke var(--dur) var(--ease-out);
+  }
+
+  .venue-map__label {
+    fill: var(--sand);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: fill var(--dur) var(--ease-out);
+  }
+
+  .venue-map__group {
+    cursor: pointer;
+  }
+
+  .venue-map__group:hover .venue-map__zone {
+    fill: color-mix(in srgb, var(--acid) 14%, var(--ink));
+    stroke: var(--acid);
+  }
+
+  .venue-map__group:hover .venue-map__label {
+    fill: var(--acid);
+  }
+
+  .venue-map__group:focus-visible {
+    outline: none;
+  }
+
+  .venue-map__group:focus-visible .venue-map__zone {
+    stroke: var(--acid);
+    stroke-width: 3;
+  }
+
+  .venue-map__group:focus-visible .venue-map__label {
+    fill: var(--acid);
+  }
+
+  .venue-map__group.is-active {
+    & .venue-map__zone {
+      fill: var(--acid);
+      stroke: var(--acid);
+    }
+
+    & .venue-map__label {
+      fill: var(--ink);
+      font-weight: 700;
+    }
+
+    & .venue-map__row {
+      stroke: rgb(10 10 11 / 28%);
+    }
+  }
+
+  .venue__foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    margin-top: var(--space-m);
+    padding-top: var(--space-s);
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--sand);
+  }
+
+  @media (max-width: 40rem) {
+    .venue-map__label {
+      font-size: 1.2rem;
+    }
+
+    .venue-map__stage-label {
+      font-size: 1.05rem;
+      letter-spacing: 0.16em;
+    }
+  }
+}

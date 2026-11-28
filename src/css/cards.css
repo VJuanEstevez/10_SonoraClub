@@ -1,0 +1,75 @@
+@layer components {
+  .zone-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .zone-card {
+    position: relative;
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.95rem 1rem;
+    border: 1px solid var(--line);
+    background-color: var(--ink);
+    cursor: pointer;
+    transition:
+      border-color var(--dur) var(--ease-out),
+      background-color var(--dur) var(--ease-out);
+
+    & input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    &:hover {
+      border-color: var(--line-strong);
+    }
+
+    &:has(input:checked) {
+      border-color: var(--acid);
+      background-color: color-mix(in srgb, var(--acid) 8%, var(--ink));
+
+      & .zone-card__name {
+        color: var(--acid);
+      }
+    }
+
+    &:has(input:focus-visible) {
+      outline: 2px solid var(--acid);
+      outline-offset: 0.2rem;
+    }
+  }
+
+  .zone-card__name {
+    font-size: var(--step-0);
+    font-weight: 600;
+    line-height: 1.2;
+    transition: color var(--dur) var(--ease-out);
+  }
+
+  .zone-card__price {
+    font-family: var(--font-mono);
+    font-size: var(--step-0);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--ivory);
+  }
+
+  .zone-card__availability {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sand);
+  }
+
+  @media (max-width: 30rem) {
+    .zone-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

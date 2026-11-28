@@ -1,0 +1,18 @@
+@layer sections {
+  .gallery-section {
+    padding-block: var(--section-space);
+  }
+
+  .gallery-section__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s);
+    margin-top: var(--space-m);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--sand);
+  }
+}

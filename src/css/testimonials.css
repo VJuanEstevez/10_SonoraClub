@@ -1,0 +1,63 @@
+@layer sections {
+  .testimonials {
+    padding-block: var(--section-space);
+    background-color: var(--ink);
+    border-top: 1px solid var(--line);
+  }
+
+  .testimonials__grid {
+    display: grid;
+    gap: var(--space-m);
+    margin-top: clamp(2rem, 5vw, 4rem);
+  }
+
+  .testimonial {
+    display: grid;
+    align-content: start;
+    gap: var(--space-m);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    background-color: var(--ink-raised);
+    transition: border-color var(--dur) var(--ease-out);
+
+    &:hover {
+      border-color: var(--line-strong);
+    }
+  }
+
+  .testimonial__mark {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    line-height: 0.6;
+    color: var(--acid);
+  }
+
+  .testimonial blockquote {
+    font-size: var(--step-1);
+    line-height: 1.4;
+    color: var(--ivory);
+  }
+
+  .testimonial figcaption {
+    display: grid;
+    gap: 0.15rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: var(--sand);
+  }
+
+  .testimonial figcaption strong {
+    font-weight: 400;
+    color: var(--acid);
+  }
+
+  @media (min-width: 48rem) {
+    .testimonials__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-m);
+    }
+  }
+}

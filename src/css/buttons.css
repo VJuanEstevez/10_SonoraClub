@@ -1,0 +1,191 @@
+@layer components {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.95rem 1.55rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    text-transform: uppercase;
+    transition:
+      background-color var(--dur) var(--ease-out),
+      border-color var(--dur) var(--ease-out),
+      color var(--dur) var(--ease-out),
+      transform var(--dur) var(--ease-out);
+
+    & .icon {
+      transition: transform var(--dur) var(--ease-out);
+    }
+
+    &:hover .icon {
+      transform: translate(0.15rem, -0.15rem);
+    }
+  }
+
+  .button--acid {
+    background-color: var(--acid);
+    color: var(--ink);
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--ivory);
+    }
+  }
+
+  .button--ghost {
+    border-color: var(--line-strong);
+    color: var(--ivory);
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--acid);
+      color: var(--acid);
+    }
+  }
+
+  .button--ink {
+    background-color: var(--ink);
+    color: var(--acid);
+
+    &:hover,
+    &:focus-visible {
+      background-color: var(--ivory);
+      color: var(--ink);
+    }
+  }
+
+  .button--block {
+    width: 100%;
+  }
+
+  .header-cta {
+    padding: 0.72rem 1.1rem;
+    font-size: 0.72rem;
+
+    @media (max-width: 30rem) {
+      padding: 0.6rem 0.8rem;
+      font-size: 0.68rem;
+    }
+  }
+
+  .icon {
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block: -0.35rem;
+    padding-block: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--acid);
+    border-bottom: 1px solid transparent;
+    transition:
+      border-color var(--dur) var(--ease-out),
+      color var(--dur) var(--ease-out);
+
+    &:hover,
+    &:focus-visible {
+      border-color: currentColor;
+    }
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.32rem 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    line-height: 1.1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--sand);
+
+    &::before {
+      content: "";
+      width: 0.32rem;
+      height: 0.32rem;
+      border-radius: 50%;
+      background-color: currentColor;
+    }
+  }
+
+  .pill--open {
+    border-color: color-mix(in srgb, var(--acid) 40%, transparent);
+    color: var(--acid);
+  }
+
+  .pill--last {
+    border-color: color-mix(in srgb, var(--ember) 45%, transparent);
+    color: var(--ember);
+  }
+
+  .pill--sold {
+    border-style: dashed;
+    color: var(--sand);
+
+    &::before {
+      border-radius: 0;
+    }
+  }
+
+  .to-top {
+    position: fixed;
+    right: clamp(1rem, 3vw, 2rem);
+    bottom: clamp(1rem, 3vw, 2rem);
+    z-index: 70;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.65rem 0.95rem 0.65rem 0.8rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--acid);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 45%);
+    transition:
+      transform var(--dur) var(--ease-out),
+      background-color var(--dur) var(--ease-out);
+
+    &[hidden] {
+      display: none;
+    }
+
+    &:hover {
+      transform: translateY(-0.2rem);
+      background-color: var(--ivory);
+    }
+
+    &:focus-visible {
+      outline-color: var(--ivory);
+    }
+
+    & svg {
+      width: 0.9rem;
+      height: 0.9rem;
+    }
+  }
+}

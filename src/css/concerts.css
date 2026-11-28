@@ -1,0 +1,192 @@
+@layer sections {
+  .concerts {
+    padding-bottom: var(--section-space);
+  }
+
+  .concert-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    & thead th {
+      padding: 0 0 var(--space-s) 25px;
+      border-bottom: 1px solid var(--line-strong);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-align: left;
+      text-transform: uppercase;
+      color: var(--sand);
+    }
+
+    & tbody tr {
+      border-bottom: 1px solid var(--line);
+      transition: background-color var(--dur) var(--ease-out);
+      padding: var(--space-s) 10px;
+    }
+
+    & tbody tr:hover,
+    & tbody tr:focus-within {
+      background-color: rgb(243 239 230 / 3%);
+
+      & .concert-artist {
+        color: var(--acid);
+      }
+    }
+
+    & tbody td {
+      padding: clamp(1rem, 2.2vw, 1.55rem);
+      vertical-align: middle;
+    }
+  }
+
+  .concert-date {
+    display: inline-grid;
+    gap: 0.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    line-height: 1.25;
+    text-transform: uppercase;
+    color: var(--acid);
+
+    & span {
+      font-size: 0.72rem;
+      color: var(--sand);
+    }
+  }
+
+  .concert-artist {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 1.05rem + 1.3vw, 2.1rem);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    transition: color var(--dur) var(--ease-out);
+  }
+
+  .concert-title {
+    display: block;
+    margin-top: 0.28rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--sand);
+  }
+
+  .concert-genre {
+    font-size: 0.9rem;
+    color: var(--sand);
+  }
+
+  .concert-time,
+  .concert-price {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.06em;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+
+  .concert-time span {
+    display: block;
+    font-size: 0.72rem;
+    color: var(--sand);
+  }
+
+  .concert-price {
+    color: var(--ivory);
+  }
+
+  .concert-table .cell-action {
+    text-align: right;
+  }
+
+  .concerts__note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s);
+    margin-top: var(--space-m);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--sand);
+  }
+
+  @media (max-width: 48rem) {
+    .concert-table {
+      display: block;
+
+      & thead {
+        display: none;
+      }
+
+      & tbody,
+      & tbody tr,
+      & tbody td {
+        display: block;
+      }
+
+      & tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+          "date status"
+          "artist artist"
+          "genre genre"
+          "time price"
+          "action action";
+        gap: 0.5rem 1rem;
+        padding-block: var(--space-m);
+      }
+
+      & tbody td {
+        padding: 0;
+      }
+
+      & .cell-date {
+        grid-area: date;
+      }
+
+      & .cell-artist {
+        grid-area: artist;
+        padding-top: 0.35rem;
+      }
+
+      & .cell-genre {
+        grid-area: genre;
+      }
+
+      & .cell-time {
+        grid-area: time;
+      }
+
+      & .cell-price {
+        grid-area: price;
+        text-align: right;
+      }
+
+      & .cell-status {
+        grid-area: status;
+        text-align: right;
+      }
+
+      & .cell-action {
+        grid-area: action;
+        padding-top: 0.75rem;
+      }
+
+      & .cell-action .link-arrow {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        padding-block: 0.65rem;
+        border-top: 1px solid var(--line);
+      }
+    }
+  }
+}

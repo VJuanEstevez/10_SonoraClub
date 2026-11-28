@@ -11,6 +11,10 @@ export function initNav() {
     const next = Boolean(open) && mobile.matches;
     nav.classList.toggle("is-open", next);
     toggle.setAttribute("aria-expanded", String(next));
+    toggle.setAttribute(
+      "aria-label",
+      next ? "Cerrar menú de navegación" : "Abrir menú de navegación",
+    );
   };
 
   toggle.addEventListener("click", () => {

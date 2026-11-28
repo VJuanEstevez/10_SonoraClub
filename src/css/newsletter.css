@@ -1,0 +1,120 @@
+@layer sections {
+  .newsletter {
+    padding-block: var(--section-space);
+    background-color: var(--acid);
+    color: var(--ink);
+    border-block: 1px solid var(--ink);
+
+    &:focus-within {
+      outline: none;
+    }
+
+    & :focus-visible {
+      outline-color: var(--ink);
+    }
+  }
+
+  .newsletter__inner {
+    display: grid;
+    gap: var(--space-xl);
+  }
+
+  .newsletter__index {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    margin-bottom: var(--space-s);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgb(10 10 11 / 80%);
+
+    & span {
+      color: var(--ink);
+    }
+  }
+
+  .newsletter__title {
+    max-width: 15ch;
+    font-family: var(--font-display);
+    font-size: var(--step-4);
+    font-weight: 400;
+    line-height: 0.87;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
+  }
+
+  .newsletter__text {
+    max-width: 44ch;
+    margin-top: var(--space-m);
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+
+  .newsletter__form {
+    display: grid;
+    gap: var(--space-m);
+    width: min(100%, 30rem);
+    justify-self: start;
+  }
+
+  .newsletter__form .field {
+    gap: 0.6rem;
+  }
+
+  .newsletter__form .field label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .newsletter__form input[type="email"] {
+    width: 100%;
+    padding: 0.75rem 0;
+    border: 0;
+    border-bottom: 2px solid rgb(10 10 11 / 55%);
+    border-radius: 0;
+    background-color: transparent;
+    font-size: var(--step-1);
+    line-height: 1.2;
+
+    &::placeholder {
+      color: rgb(10 10 11 / 70%);
+    }
+
+    &:focus-visible {
+      border-bottom-color: var(--ink);
+      outline: 2px solid var(--ink);
+      outline-offset: 0.35rem;
+    }
+
+    &[aria-invalid="true"] {
+      border-bottom-color: #8a1d06;
+    }
+  }
+
+  .newsletter__form .field__error {
+    color: #7a1a05;
+  }
+
+  .newsletter__form .form-status {
+    background-color: rgb(10 10 11 / 9%);
+    border-left-color: var(--ink);
+    color: var(--ink);
+  }
+
+  @media (min-width: 64rem) {
+    .newsletter__inner {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      align-items: end;
+      gap: var(--space-2xl);
+    }
+
+    .newsletter__form {
+      justify-self: end;
+    }
+  }
+}

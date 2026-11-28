@@ -1,0 +1,126 @@
+@layer components {
+  .lightbox {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: clamp(1rem, 3vw, 2.5rem);
+    border: 0;
+    background-color: transparent;
+    color: var(--ivory);
+
+    &[open] {
+      display: grid;
+      place-items: center;
+    }
+
+    &::backdrop {
+      background-color: rgb(6 6 7 / 94%);
+      backdrop-filter: blur(10px);
+    }
+  }
+
+  .lightbox__inner {
+    display: grid;
+    gap: var(--space-s);
+    width: min(100%, 68rem);
+  }
+
+  .lightbox__figure {
+    display: grid;
+    gap: var(--space-s);
+    min-height: 0;
+  }
+
+  .lightbox__stage {
+    position: relative;
+    display: grid;
+    background-color: var(--ink-raised);
+    border: 1px solid var(--line);
+  }
+
+  .lightbox__image {
+    width: 100%;
+    height: min(68dvh, 42rem);
+    object-fit: contain;
+  }
+
+  .lightbox__caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sand);
+  }
+
+  .lightbox__caption strong {
+    font-weight: 400;
+    color: var(--ivory);
+  }
+
+  .lightbox__close {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.7rem;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background-color: var(--acid);
+    color: var(--ink);
+    font-size: 1.1rem;
+    line-height: 1;
+    transition: background-color var(--dur) var(--ease-out);
+
+    &:hover {
+      background-color: var(--ivory);
+    }
+
+    &:focus-visible {
+      outline-color: var(--ivory);
+    }
+  }
+
+  .lightbox__nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .lightbox__nav button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition:
+      border-color var(--dur) var(--ease-out),
+      color var(--dur) var(--ease-out);
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--acid);
+      color: var(--acid);
+    }
+  }
+
+  .lightbox__counter {
+    margin-inline: auto;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--sand);
+  }
+}

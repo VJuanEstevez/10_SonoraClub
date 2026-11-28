@@ -22,11 +22,13 @@ export function initCountdown() {
   const list = root.querySelector(".countdown__list");
   const message = root.querySelector("[data-countdown-message]");
   let timerId;
+  let finished = false;
 
   const render = () => {
     const remaining = target.getTime() - Date.now();
 
     if (remaining <= 0) {
+      finished = true;
       window.clearInterval(timerId);
       label?.setAttribute("hidden", "");
       list?.setAttribute("hidden", "");
@@ -49,6 +51,21 @@ export function initCountdown() {
     if (fields.seconds) fields.seconds.textContent = pad(seconds);
   };
 
+  const start = () => {
+    window.clearInterval(timerId);
+    timerId = window.setInterval(render, SECOND);
+  };
+
   render();
-  timerId = window.setInterval(render, SECOND);
+  if (!finished) start();
+
+  document.addEventListener("visibilitychange", () => {
+    if (finished) return;
+    if (document.hidden) {
+      window.clearInterval(timerId);
+    } else {
+      render();
+      start();
+    }
+  });
 }
