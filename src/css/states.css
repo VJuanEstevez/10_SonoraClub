@@ -1,4 +1,13 @@
 @layer utilities {
+  html.is-menu-open,
+  html.is-menu-open body {
+    overflow: hidden;
+  }
+
+  html.is-menu-open .sticky-cta {
+    display: none;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .reveal-ready [data-reveal] {
       opacity: 0;

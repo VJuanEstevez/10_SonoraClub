@@ -1,0 +1,57 @@
+@layer sections {
+  .privacy {
+    padding-block: var(--space-xl);
+    background-color: var(--ink);
+    border-top: 1px solid var(--line);
+  }
+
+  .privacy__title {
+    max-width: 24ch;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 400;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .privacy__list {
+    display: grid;
+    gap: 0;
+    max-width: 52rem;
+    margin-top: var(--space-m);
+    border-top: 1px solid var(--line);
+
+    & > div {
+      display: grid;
+      gap: 0.35rem;
+      padding-block: var(--space-s);
+      border-bottom: 1px solid var(--line);
+    }
+
+    & dt {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--acid);
+    }
+
+    & dd {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--sand);
+    }
+
+    & a {
+      color: var(--ivory);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--acid);
+      }
+    }
+  }
+}

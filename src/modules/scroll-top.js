@@ -16,7 +16,7 @@ export function initScrollTop() {
       if (frame) return;
       frame = window.requestAnimationFrame(update);
     },
-    { passive: true },
+    { passive: true }
   );
 
   update();

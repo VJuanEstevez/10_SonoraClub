@@ -78,7 +78,7 @@
     width: 1em;
     height: 1em;
     fill: none;
-    stroke: currentColor;
+    stroke: currentcolor;
     stroke-width: 1.6;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -102,7 +102,7 @@
 
     &:hover,
     &:focus-visible {
-      border-color: currentColor;
+      border-color: currentcolor;
     }
   }
 
@@ -126,7 +126,7 @@
       width: 0.32rem;
       height: 0.32rem;
       border-radius: 50%;
-      background-color: currentColor;
+      background-color: currentcolor;
     }
   }
 

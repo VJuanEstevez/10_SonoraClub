@@ -61,7 +61,7 @@
       inset-inline: 0;
       bottom: 0;
       height: 1px;
-      background-color: currentColor;
+      background-color: currentcolor;
       transform: scaleX(0);
       transform-origin: left;
       transition: transform var(--dur) var(--ease-out);
@@ -122,7 +122,7 @@
     & span {
       display: block;
       height: 2px;
-      background-color: currentColor;
+      background-color: currentcolor;
       transform-origin: center;
       transition:
         transform var(--dur) var(--ease-out),

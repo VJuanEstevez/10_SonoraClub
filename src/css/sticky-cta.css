@@ -1,0 +1,30 @@
+@layer components {
+  .sticky-cta {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 65;
+    display: flex;
+    justify-content: center;
+    padding: 0.75rem var(--gutter) calc(0.75rem + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--ink) 55%, transparent);
+    pointer-events: none;
+  }
+
+  .sticky-cta .button {
+    width: 100%;
+    max-width: 26rem;
+    pointer-events: auto;
+    box-shadow: 0 12px 30px rgb(0 0 0 / 45%);
+  }
+
+  body:has(.sticky-cta:not([hidden])) .to-top {
+    bottom: 5.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .sticky-cta {
+      display: none;
+    }
+  }
+}

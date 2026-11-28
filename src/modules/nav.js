@@ -10,10 +10,11 @@ export function initNav() {
   const setOpen = (open) => {
     const next = Boolean(open) && mobile.matches;
     nav.classList.toggle("is-open", next);
+    document.documentElement.classList.toggle("is-menu-open", next);
     toggle.setAttribute("aria-expanded", String(next));
     toggle.setAttribute(
       "aria-label",
-      next ? "Cerrar menú de navegación" : "Abrir menú de navegación",
+      next ? "Cerrar menú de navegación" : "Abrir menú de navegación"
     );
   };
 
@@ -62,7 +63,7 @@ export function initNav() {
         }
       }
     },
-    { rootMargin: "-45% 0px -50% 0px", threshold: 0 },
+    { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
   );
 
   for (const section of sections) spy.observe(section);

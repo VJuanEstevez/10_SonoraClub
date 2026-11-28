@@ -37,6 +37,11 @@
     color: var(--sand);
   }
 
+  .visit__card p strong {
+    font-weight: 600;
+    color: var(--ivory);
+  }
+
   .visit__card dl {
     display: grid;
     gap: 0.55rem;
@@ -81,7 +86,7 @@
 
     &:hover,
     &:focus-visible {
-      border-color: currentColor;
+      border-color: currentcolor;
     }
   }
 

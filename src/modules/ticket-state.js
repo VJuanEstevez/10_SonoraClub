@@ -7,8 +7,7 @@ export function createTicketState(zoneInputs, quantityInput) {
   const min = Number(quantityInput.min) || 1;
   const max = Number(quantityInput.max) || 6;
 
-  const clamp = (value) =>
-    Math.min(max, Math.max(min, Number.isNaN(value) ? min : value));
+  const clamp = (value) => Math.min(max, Math.max(min, Number.isNaN(value) ? min : value));
 
   let quantity = clamp(Number.parseInt(quantityInput.value, 10));
 

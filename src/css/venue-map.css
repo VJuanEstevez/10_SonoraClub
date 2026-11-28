@@ -3,8 +3,7 @@
     padding: clamp(1rem, 2.6vw, 2rem);
     border: 1px solid var(--line);
     background:
-      radial-gradient(120% 85% at 50% 0%, rgb(243 239 230 / 5%), transparent 62%),
-      var(--ink);
+      radial-gradient(120% 85% at 50% 0%, rgb(243 239 230 / 5%), transparent 62%), var(--ink);
   }
 
   .venue__top {
